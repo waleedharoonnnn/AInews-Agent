@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI News Intelligence</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <h1>AI News Intelligence</h1>
+        <p class="muted">
+          Latest news, AI summaries/insights, clustering, and daily report.
+        </p>
+
+        <div class="controls">
+          <label class="control">
+            <span>Category</span>
+            <select id="categorySelect">
+              <option value="">All</option>
+              <option value="Politics">Politics</option>
+              <option value="Economy">Economy</option>
+              <option value="Science">Science</option>
+              <option value="Technology">Technology</option>
+              <option value="World">World</option>
+            </select>
+          </label>
+
+          <label class="control search">
+            <span>Search</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search title or text…"
+            />
+          </label>
+
+          <button id="refreshBtn" class="btn">Refresh</button>
+        </div>
+
+        <div class="row">
+          <span class="pill">API: <span id="apiBaseLabel"></span></span>
+          <span class="pill">Showing: <span id="resultCount">0</span></span>
+          <span class="pill"
+            >Last updated: <span id="lastUpdated">-</span></span
+          >
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Daily Intelligence Report (Top 5)</h2>
+          <button id="loadDailyReportBtn" class="btn btn-secondary">
+            Load
+          </button>
+        </div>
+        <div id="dailyReport" class="daily-report">
+          <div class="muted">Click “Load” to fetch today’s report.</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Clustered News</h2>
+          <div class="muted">
+            Articles are grouped by semantic similarity (cluster ID).
+          </div>
+        </div>
+        <div id="clusters" class="clusters"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container muted">
+        Tip: Run the pipeline (`python -m backend.pipeline.run_once`) to
+        populate the database.
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
