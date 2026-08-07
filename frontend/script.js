@@ -1,5 +1,5 @@
 const API_BASE = (
-  localStorage.getItem("API_BASE") || "http://localhost:8000"
+  localStorage.getItem("API_BASE") || "http://localhost:8010"
 ).replace(/\/$/, "");
 
 const els = {
